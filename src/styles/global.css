@@ -62,7 +62,8 @@ input {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 18px 36px;
+  gap: 14px;
+  padding: 20px 18px 28px;
 }
 
 @media (max-width: 560px) {
@@ -123,4 +124,17 @@ input {
 .pill-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+.site-footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-black);
+  letter-spacing: 0.02em;
+  background: rgba(255, 253, 248, 0.82);
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
 }

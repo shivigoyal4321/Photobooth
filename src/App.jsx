@@ -103,6 +103,9 @@ export default function App() {
           onCaptureComplete={handleCaptureComplete}
         />
       )}
+      <footer className="site-footer">
+        © 2026 Copyright Reserved · Shivi Goyal
+      </footer>
     </div>
   );
 }
