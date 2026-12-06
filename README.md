@@ -1,6 +1,6 @@
 # Photobooth
 
-An aesthetic Y2K and GenZ web photobooth built with React, HTML5 Canvas, CSS3, and Node.js. Capture single Polaroids or four photo strips directly from your webcam with live analog film previews, customizable frame textures, draggable stickers, custom caption typography, and high resolution PNG export.
+An aesthetic Y2K and GenZ web photobooth built with React, HTML5 Canvas, CSS3, and Node.js. Capture single Polaroids or four photo strips directly from your webcam with live analog film previews, customizable frame textures, draggable stickers, custom caption typography, and high resolution PNG export. try- https://photobooth-coral-omega.vercel.app/
 
 ## Tech Stack
 
