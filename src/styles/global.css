@@ -1,0 +1,126 @@
+@font-face {
+  font-family: 'PumpkinHunter';
+  src: url('/assets/fonts/PumpkinHunter.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pomegranate: #a31621;
+  --pomegranate-dark: #7f1019;
+  --ink-black: #111111;
+  --card-bg: rgba(255, 252, 245, 0.86);
+  --pill-bg: rgba(255, 253, 248, 0.92);
+  --pill-border: rgba(17, 17, 17, 0.18);
+  --pill-active-bg: #ffe5ec;
+  --pill-active-border: #a31621;
+  --shadow-soft: 0 12px 30px rgba(45, 24, 28, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  cursor: url('/assets/pink-cursor.png') 2 2, auto !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+  color: var(--ink-black);
+}
+
+body {
+  background-color: #fff6b8;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url('/assets/page-bg.jpg?v=2');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+button,
+input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 18px 36px;
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 14px 12px 28px;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    font-size: 0.84rem;
+  }
+}
+
+.site-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.main-heading {
+  margin: 0;
+  font-family: 'Cherry Bomb One', 'Fredoka', cursive;
+  font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  color: var(--pomegranate);
+  text-shadow:
+    0 2px 0 rgba(255, 252, 245, 0.95),
+    0 4px 14px rgba(255, 244, 214, 0.9);
+}
+
+.pill-btn {
+  border: 1.5px solid var(--pill-border);
+  background: var(--pill-bg);
+  color: var(--ink-black);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease,
+    box-shadow 0.14s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.pill-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--ink-black);
+}
+
+.pill-btn.active {
+  background: var(--pill-active-bg);
+  border-color: var(--pill-active-border);
+  color: var(--ink-black);
+  box-shadow: 0 3px 10px rgba(163, 22, 33, 0.18);
+}
+
+.pill-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
