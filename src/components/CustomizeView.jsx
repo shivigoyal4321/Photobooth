@@ -16,6 +16,7 @@ export default function CustomizeView({
 }) {
   const [selectedStickerId, setSelectedStickerId] = useState(null);
   const [isExporting, setIsExporting] = useState(false);
+  const [mobileExport, setMobileExport] = useState(null);
 
   const activeBackground =
     FRAME_BACKGROUNDS.find((bg) => bg.id === selectedBgId) || FRAME_BACKGROUNDS[0];
@@ -54,15 +55,28 @@ export default function CustomizeView({
     if (isExporting) return;
     setIsExporting(true);
     try {
-      await exportPhotoboothPng({
+      const result = await exportPhotoboothPng({
         photos,
         layout,
         background: activeBackground,
         stickers,
         caption
       });
+      if (result?.method === 'mobile-fallback') {
+        setMobileExport(result);
+      }
     } finally {
       setIsExporting(false);
+    }
+  };
+
+  const handleMobileShareRetry = async () => {
+    if (!mobileExport?.blob || typeof File === 'undefined' || !navigator.share) return;
+    try {
+      const file = new File([mobileExport.blob], mobileExport.filename, { type: 'image/png' });
+      await navigator.share({ files: [file], title: 'your photobooth' });
+    } catch {
+      // User cancelled or share unsupported; user can press & hold image below
     }
   };
 
@@ -209,6 +223,55 @@ export default function CustomizeView({
           </button>
         </div>
       </section>
+
+      {mobileExport && (
+        <div
+          className="mobile-save-backdrop"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMobileExport(null);
+          }}
+        >
+          <div className="mobile-save-modal" role="dialog" aria-label="Save photo to phone">
+            <div className="mobile-save-header">
+              <h3>save your photo</h3>
+              <button
+                type="button"
+                className="review-close-btn"
+                onClick={() => setMobileExport(null)}
+                aria-label="Close save preview"
+              >
+                ×
+              </button>
+            </div>
+            <p className="mobile-save-tip">
+              Press &amp; hold the image below to save to Photos, or tap Save / Share.
+            </p>
+            <img
+              className="mobile-save-preview"
+              src={mobileExport.dataUrl}
+              alt="Your photobooth print"
+            />
+            <div className="final-actions">
+              {typeof navigator !== 'undefined' && navigator.share && (
+                <button
+                  type="button"
+                  className="action-primary"
+                  onClick={handleMobileShareRetry}
+                >
+                  Save / Share to Photos
+                </button>
+              )}
+              <a
+                className="action-secondary mobile-save-link"
+                href={mobileExport.blobUrl}
+                download={mobileExport.filename}
+              >
+                Download File
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

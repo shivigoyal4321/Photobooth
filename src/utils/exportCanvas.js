@@ -171,13 +171,59 @@ export async function exportPhotoboothPng({
     }
   }
 
-  // 5. Trigger PNG download
-  const dataUrl = canvas.toDataURL('image/png');
-  const link = document.createElement('a');
+  // 5. Export PNG reliably across desktop and mobile browsers
   const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-  link.download = `your-photobooth-${stamp}.png`;
-  link.href = dataUrl;
+  const filename = `your-photobooth-${stamp}.png`;
+
+  const blob = await new Promise((resolve) => {
+    if (canvas.toBlob) {
+      canvas.toBlob((b) => resolve(b), 'image/png');
+    } else {
+      resolve(null);
+    }
+  });
+
+  const dataUrl = canvas.toDataURL('image/png');
+  const blobUrl = blob ? URL.createObjectURL(blob) : dataUrl;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+  // On phones (iOS Safari / Android Chrome), try native Share sheet first so user can "Save Image" to Photos
+  if (isMobile && blob && typeof File !== 'undefined' && navigator.share) {
+    try {
+      const file = new File([blob], filename, { type: 'image/png' });
+      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'your photobooth'
+        });
+        return { method: 'share', blob, blobUrl, dataUrl, filename };
+      }
+    } catch (err) {
+      if (err?.name === 'AbortError') {
+        return { method: 'cancelled', blob, blobUrl, dataUrl, filename };
+      }
+      // Fall through to mobile save sheet / download fallback
+    }
+  }
+
+  // Trigger standard file download (works on desktop & Android Chrome)
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = blobUrl;
+  link.rel = 'noopener';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+
+  if (!isMobile && blob) {
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+  }
+
+  return {
+    method: isMobile ? 'mobile-fallback' : 'download',
+    blob,
+    blobUrl,
+    dataUrl,
+    filename
+  };
 }
