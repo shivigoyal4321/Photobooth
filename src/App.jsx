@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import CameraView from './components/CameraView';
 import CustomizeView from './components/CustomizeView';
+import ReviewsDrawer from './components/ReviewsDrawer';
 import { FRAME_BACKGROUNDS } from './utils/presets';
 import { loadSession, saveSession } from './utils/storage';
 
@@ -106,6 +107,7 @@ export default function App() {
       <footer className="site-footer">
         © 2026 Copyright Reserved · Shivi Goyal
       </footer>
+      <ReviewsDrawer />
     </div>
   );
 }
