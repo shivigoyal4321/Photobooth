@@ -1,10 +1,27 @@
 .camera-stage {
   width: 100%;
-  max-width: 820px;
+  max-width: 860px;
+  display: grid;
+  grid-template-columns: minmax(300px, 440px) minmax(260px, 376px);
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.camera-left {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  width: 100%;
+}
+
+@media (max-width: 820px) {
+  .camera-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
 }
 
 .pose-subtitle {
@@ -225,11 +242,11 @@
 
 .controls-panel {
   width: 100%;
-  max-width: 600px;
+  max-width: 376px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .control-row {
@@ -241,7 +258,7 @@
 
 .filter-carousel-dock {
   width: 100%;
-  max-width: 392px;
+  max-width: 376px;
   background: rgba(255, 255, 255, 0.94);
   border-radius: 999px;
   padding: 11px 18px;
@@ -349,14 +366,13 @@
 .control-row-split {
   width: 100%;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 12px;
   background: var(--card-bg);
   border: 1.5px solid rgba(17, 17, 17, 0.14);
-  border-radius: 999px;
-  padding: 10px 18px;
+  border-radius: 24px;
+  padding: 14px 16px;
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(6px);
 }

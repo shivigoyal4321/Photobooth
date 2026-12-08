@@ -181,7 +181,7 @@
   word-break: break-word;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 1120px) {
   .review-side-btn {
     top: auto;
     bottom: 16px;

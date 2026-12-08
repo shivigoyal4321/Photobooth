@@ -248,9 +248,10 @@ export default function CameraView({
   return (
     <main className="camera-stage">
       <LiveSvgFilterDefs />
-      <p className="pose-subtitle">strike a pose</p>
+      <div className="camera-left">
+        <p className="pose-subtitle">strike a pose</p>
 
-      <div className="viewfinder-card">
+        <div className="viewfinder-card">
         <div className="viewfinder-box">
           <video
             ref={videoRef}
@@ -334,6 +335,7 @@ export default function CameraView({
                 : 'Snapping...'
               : 'Capture'}
           </button>
+        </div>
         </div>
       </div>
 
