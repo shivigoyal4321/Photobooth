@@ -153,7 +153,7 @@ export default function ReviewsDrawer() {
                 maxLength={240}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="write a cute review about the photobooth..."
+                placeholder="write review"
                 aria-label="Your review"
               />
               {error && <p className="review-error">{error}</p>}
