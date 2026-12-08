@@ -144,10 +144,20 @@ export const FRAME_BACKGROUNDS = [
 ];
 
 export const STICKERS = [
-  { id: 'star', label: 'Star', src: '/assets/stickers/star.png' },
-  { id: 'retro-flower', label: 'Flower', src: '/assets/stickers/retro-flower.png' },
-  { id: 'sparkle', label: 'Sparkles', src: '/assets/stickers/sparkle.png' },
-  { id: 'heart', label: 'Heart', src: '/assets/stickers/heart.png' },
+  { id: 'rainbow', label: 'Rainbow', src: '/assets/stickers/rainbow.png' },
   { id: 'butterfly', label: 'Butterfly', src: '/assets/stickers/butterfly.png' },
-  { id: 'cherry', label: 'Cherries', src: '/assets/stickers/cherry.png' }
+  { id: 'smiley-daisy', label: 'Smiley Daisy', src: '/assets/stickers/smiley-daisy.png' },
+  { id: 'cloud-face', label: 'Happy Cloud', src: '/assets/stickers/cloud-face.png' },
+  { id: 'yellow-star', label: 'Yellow Star', src: '/assets/stickers/yellow-star.png' },
+  { id: 'heart', label: 'Heart', src: '/assets/stickers/heart.png' },
+  { id: 'blue-cloud', label: 'Cloud', src: '/assets/stickers/blue-cloud.png' },
+  { id: 'smiling-sun', label: 'Smiling Sun', src: '/assets/stickers/smiling-sun.png' },
+  { id: 'kawaii-sun', label: 'Sunny', src: '/assets/stickers/kawaii-sun.png' },
+  { id: 'pink-flower', label: 'Pink Flower', src: '/assets/stickers/pink-flower.png' },
+  { id: 'green-flower', label: 'Green Flower', src: '/assets/stickers/green-flower.png' },
+  { id: 'red-tulip', label: 'Tulip', src: '/assets/stickers/red-tulip.png' },
+  { id: 'blue-flower', label: 'Blue Flower', src: '/assets/stickers/blue-flower.png' },
+  { id: 'coral-star', label: 'Coral Star', src: '/assets/stickers/coral-star.png' },
+  { id: 'purple-star', label: 'Purple Star', src: '/assets/stickers/purple-star.png' },
+  { id: 'pink-swirl', label: 'Swirl', src: '/assets/stickers/pink-swirl.png' }
 ];
