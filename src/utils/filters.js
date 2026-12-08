@@ -179,14 +179,21 @@ function drawKodakDateStamp(ctx, w, h) {
 }
 
 /**
- * Captures a 4:3 frame from the live <video> element, applies mirror flip,
- * bakes the selected analog filter, and optionally stamps the Kodak date.
+ * Captures a frame from the live <video> element (1:1 square for Polaroid,
+ * 4:3 for photo strip), applies mirror flip, bakes the selected analog
+ * filter, and optionally stamps the Kodak date.
  */
-export function captureFilteredFrame(videoEl, filterId, mirrored = true) {
+export function captureFilteredFrame(
+  videoEl,
+  filterId,
+  mirrored = true,
+  aspectRatio = '4:3'
+) {
   const vw = videoEl.videoWidth || 640;
   const vh = videoEl.videoHeight || 480;
 
-  const targetRatio = 4 / 3;
+  const isSquare = aspectRatio === '1:1';
+  const targetRatio = isSquare ? 1 : 4 / 3;
   const srcRatio = vw / vh;
   let sx = 0;
   let sy = 0;
@@ -201,8 +208,8 @@ export function captureFilteredFrame(videoEl, filterId, mirrored = true) {
     sy = (vh - sh) / 2;
   }
 
-  const outW = 960;
-  const outH = 720;
+  const outW = isSquare ? 900 : 960;
+  const outH = isSquare ? 900 : 720;
   const canvas = document.createElement('canvas');
   canvas.width = outW;
   canvas.height = outH;

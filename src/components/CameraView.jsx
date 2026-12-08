@@ -223,7 +223,12 @@ export default function CameraView({
         }
 
         if (cancelledRef.current) return;
-        const dataUrl = captureFilteredFrame(videoRef.current, filterId, mirrored);
+        const dataUrl = captureFilteredFrame(
+          videoRef.current,
+          filterId,
+          mirrored,
+          layout === 'polaroid' ? '1:1' : '4:3'
+        );
         captured.push(dataUrl);
         await triggerFlash();
       }

@@ -46,8 +46,12 @@
 }
 
 .photo-frame.polaroid {
-  max-width: 330px;
-  padding: 18px 18px 22px;
+  max-width: 336px;
+  aspect-ratio: 21 / 25.2;
+  padding: 5.714% 5.714% 0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
 }
 
 .photo-frame.strip {
@@ -77,6 +81,16 @@
   pointer-events: none;
 }
 
+.photo-frame.polaroid .frame-photo-slot {
+  padding: 0;
+  border-radius: 3px;
+}
+
+.photo-frame.polaroid .frame-photo-slot img {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+}
+
 .frame-caption-area {
   margin-top: 14px;
   min-height: 44px;
@@ -88,7 +102,10 @@
 }
 
 .photo-frame.polaroid .frame-caption-area {
-  min-height: 58px;
+  flex: 1;
+  margin-top: 0;
+  min-height: 0;
+  padding: 6px 8px;
 }
 
 .frame-caption-text {

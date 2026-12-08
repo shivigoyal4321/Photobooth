@@ -22,6 +22,25 @@ function drawRoundedRectPath(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+function drawImageCover(ctx, img, dx, dy, dw, dh) {
+  const srcRatio = img.width / img.height;
+  const dstRatio = dw / dh;
+  let sx = 0;
+  let sy = 0;
+  let sw = img.width;
+  let sh = img.height;
+
+  if (srcRatio > dstRatio) {
+    sw = img.height * dstRatio;
+    sx = (img.width - sw) / 2;
+  } else if (srcRatio < dstRatio) {
+    sh = img.width / dstRatio;
+    sy = (img.height - sh) / 2;
+  }
+
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+}
+
 /**
  * Composites the final Polaroid or 4-photo strip (selected Gen-Z background,
  * filtered photos with baked date stamp, caption, and Y2K stickers) onto a
@@ -35,16 +54,17 @@ export async function exportPhotoboothPng({
   caption
 }) {
   const isPolaroid = layout === 'polaroid';
-  const width = isPolaroid ? 1080 : 760;
-  const padX = isPolaroid ? 64 : 52;
-  const padTop = isPolaroid ? 64 : 52;
+  // Polaroid matches exact 21.0 x 25.2 cm template (18.6 x 18.6 cm square photo, 1.2 cm top/side borders, 5.4 cm bottom border)
+  const width = isPolaroid ? 1050 : 760;
+  const padX = isPolaroid ? 60 : 52;
+  const padTop = isPolaroid ? 60 : 52;
   const gap = isPolaroid ? 0 : 28;
-  const bottomArea = isPolaroid ? 220 : 170;
+  const bottomArea = isPolaroid ? 270 : 170;
 
-  const photoW = width - padX * 2;
-  const photoH = Math.round(photoW * 0.75); // 4:3
+  const photoW = width - padX * 2; // 930px for Polaroid
+  const photoH = isPolaroid ? photoW : Math.round(photoW * 0.75); // 1:1 square for Polaroid, 4:3 for strip
   const count = isPolaroid ? 1 : photos.length;
-  const height = padTop + count * photoH + Math.max(0, count - 1) * gap + bottomArea;
+  const height = padTop + count * photoH + Math.max(0, count - 1) * gap + bottomArea; // 1260px for Polaroid
 
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -91,9 +111,9 @@ export async function exportPhotoboothPng({
     ctx.restore();
 
     ctx.save();
-    drawRoundedRectPath(ctx, padX, y, photoW, photoH, 8);
+    drawRoundedRectPath(ctx, padX, y, photoW, photoH, isPolaroid ? 4 : 8);
     ctx.clip();
-    ctx.drawImage(img, padX, y, photoW, photoH);
+    drawImageCover(ctx, img, padX, y, photoW, photoH);
     ctx.restore();
   });
 
