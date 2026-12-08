@@ -225,7 +225,7 @@
 
 .controls-panel {
   width: 100%;
-  max-width: 720px;
+  max-width: 580px;
   background: var(--card-bg);
   border: 1.5px solid rgba(17, 17, 17, 0.16);
   border-radius: 22px;
@@ -242,6 +242,118 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.filter-carousel-dock {
+  flex: 1;
+  min-width: 0;
+  max-width: 356px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 999px;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(17, 17, 17, 0.12);
+  box-shadow:
+    0 8px 24px rgba(32, 24, 38, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.filter-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 4px;
+}
+
+.filter-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-circle-item {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--ink-black);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-circle-item:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.filter-circle-item:disabled {
+  opacity: 0.55;
+}
+
+.filter-circle-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+  border: 2.5px solid rgba(17, 17, 17, 0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.filter-circle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.filter-circle-item.active .filter-circle-thumb {
+  border-color: var(--pomegranate);
+  box-shadow:
+    0 0 0 2px rgba(255, 229, 236, 0.95),
+    0 6px 14px rgba(163, 22, 33, 0.25);
+  transform: scale(1.05);
+}
+
+.filter-circle-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-black);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .filter-carousel-dock {
+    max-width: 100%;
+    padding: 9px 12px;
+  }
+
+  .filter-circle-thumb {
+    width: 54px;
+    height: 54px;
+  }
 }
 
 .control-row-split {

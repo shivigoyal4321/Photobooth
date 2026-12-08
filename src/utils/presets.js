@@ -3,31 +3,36 @@ export const FILTERS = [
     id: 'cpm35',
     label: 'CPM35',
     description: 'Soft 90s 35mm film: luminous glow, cyan shadows, rose-peach highlights',
-    cssFilter: 'url(#svg-filter-cpm35)'
+    cssFilter: 'url(#svg-filter-cpm35)',
+    previewSrc: '/assets/filters/cpm35.png'
   },
   {
     id: 'vintage',
     label: 'Vintage',
     description: 'Warm faded retro: milky lifted blacks, golden amber tone, soft vignette',
-    cssFilter: 'url(#svg-filter-vintage)'
+    cssFilter: 'url(#svg-filter-vintage)',
+    previewSrc: '/assets/filters/vintage.png'
   },
   {
     id: 'bw',
     label: 'B/W',
     description: 'Dramatic pure black & white: red-filter skin glow, deep noir contrast',
-    cssFilter: 'url(#svg-filter-bw)'
+    cssFilter: 'url(#svg-filter-bw)',
+    previewSrc: '/assets/filters/bw.png'
   },
   {
     id: 'mono',
     label: 'Mono',
     description: 'Moody selenium-silver monochrome with rich single-hue tonal depth',
-    cssFilter: 'url(#svg-filter-mono)'
+    cssFilter: 'url(#svg-filter-mono)',
+    previewSrc: '/assets/filters/mono.png'
   },
   {
     id: 'kodak',
     label: 'Kodak',
     description: 'Rich Kodak Gold 200 warmth + retro orange LED date stamp',
-    cssFilter: 'url(#svg-filter-kodak)'
+    cssFilter: 'url(#svg-filter-kodak)',
+    previewSrc: '/assets/filters/kodak.png'
   }
 ];
 
