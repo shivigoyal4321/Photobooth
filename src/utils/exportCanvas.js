@@ -157,16 +157,6 @@ export async function exportPhotoboothPng({
     ctx.fillStyle = background.textColor || '#1E1B18';
     ctx.fillText(cleanCaption, width / 2, captionCenterY, width - padX * 2);
     ctx.restore();
-  } else {
-    // Subtle Y2K photobooth stamp if caption left blank
-    ctx.save();
-    ctx.font = `600 ${isPolaroid ? 24 : 20}px "Fredoka", sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = background.textColor || '#1E1B18';
-    ctx.globalAlpha = 0.55;
-    ctx.fillText('your photobooth', width / 2, captionCenterY);
-    ctx.restore();
   }
 
   // 4. Stickers (normalized coordinates relative to frame width/height)

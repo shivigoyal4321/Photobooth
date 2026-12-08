@@ -67,12 +67,12 @@ export const FRAME_BACKGROUNDS = [
     id: 'bw-polka',
     label: 'B&W Polka Dots',
     type: 'texture',
-    textureUrl: '/assets/textures/bw-polka-dots.png',
+    textureUrl: '/assets/textures/bw-polka-dots.png?v=2',
     color: '#FCFAF5',
     textColor: '#141414',
     captionPill: true,
     swatchStyle: {
-      backgroundImage: 'url(/assets/textures/bw-polka-dots.png)',
+      backgroundImage: 'url(/assets/textures/bw-polka-dots.png?v=2)',
       backgroundSize: '42px 42px'
     }
   },

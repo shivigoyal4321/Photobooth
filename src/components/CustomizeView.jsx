@@ -192,7 +192,7 @@ export default function CustomizeView({
         </div>
 
         <div>
-          <h2 className="tool-section-title">Bottom Caption</h2>
+          <h2 className="tool-section-title">Bottom Caption (Optional)</h2>
           <input
             type="text"
             className="caption-input"

@@ -52,9 +52,7 @@ export default function StripPreview({
             >
               {caption}
             </span>
-          ) : (
-            <span className="frame-caption-placeholder">your photobooth</span>
-          )}
+          ) : null}
         </div>
 
         {stickers.map((st) => (
