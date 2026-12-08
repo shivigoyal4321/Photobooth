@@ -32,37 +32,34 @@ export default function PreCaptureControls({
 
   return (
     <section className="controls-panel" aria-label="Photobooth capture settings">
-      <div className="filter-section">
-        <span className="control-label">Filter:</span>
-        <div className="filter-carousel-dock">
-          <div
-            ref={trackRef}
-            className="filter-carousel-track"
-            onWheel={handleWheel}
-            role="listbox"
-            aria-label="Filter presets"
-          >
-            {FILTERS.map((f) => {
-              const isActive = filterId === f.id;
-              return (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="option"
-                  aria-selected={isActive}
-                  className={`filter-circle-item ${isActive ? 'active' : ''}`}
-                  onClick={(e) => handleFilterClick(e, f.id)}
-                  disabled={disabled}
-                  title={f.description}
-                >
-                  <span className="filter-circle-thumb">
-                    <img src={f.previewSrc} alt={f.label} draggable={false} />
-                  </span>
-                  <span className="filter-circle-label">{f.label}</span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="filter-carousel-dock">
+        <div
+          ref={trackRef}
+          className="filter-carousel-track"
+          onWheel={handleWheel}
+          role="listbox"
+          aria-label="Filter presets"
+        >
+          {FILTERS.map((f) => {
+            const isActive = filterId === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                role="option"
+                aria-selected={isActive}
+                className={`filter-circle-item ${isActive ? 'active' : ''}`}
+                onClick={(e) => handleFilterClick(e, f.id)}
+                disabled={disabled}
+                title={f.description}
+              >
+                <span className="filter-circle-thumb">
+                  <img src={f.previewSrc} alt={f.label} draggable={false} />
+                </span>
+                <span className="filter-circle-label">{f.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
